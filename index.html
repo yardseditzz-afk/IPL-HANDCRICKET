@@ -1,1 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPL-HANDCRICKET</title>
 
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#080808;
+    color:white;
+}
+
+header{
+    background:linear-gradient(135deg,#ff6a00,#111);
+    padding:25px 20px;
+    text-align:center;
+    border-bottom:2px solid #ff6a00;
+}
+
+header h1{
+    font-size:32px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+header p{
+    margin-top:7px;
+    color:#eee;
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#111;
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    padding:12px;
+    overflow-x:auto;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:10px 15px;
+    border-radius:20px;
+    background:#1c1c1c;
+    white-space:nowrap;
+}
+
+nav a:hover{
+    background:#ff6a00;
+}
+
+.container{
+    width:94%;
+    max-width:1200px;
+    margin:auto;
+}
+
+section{
+    padding:35px 0;
+}
+
+.title{
+    font-size:26px;
+    margin-bottom:20px;
+    border-left:5px solid #ff6a00;
+    padding-left:12px;
+}
+
+/* DASHBOARD */
+
+.hero{
+    text-align:center;
+    padding:55px 15px;
+}
+
+.hero h2{
+    font-size:42px;
+    color:#ff7200;
+}
+
+.hero p{
+    margin-top:10px;
+    color:#bbb;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:#121212;
+    border:1px solid #292929;
+    border-radius:15px;
+    padding:22px;
+    text-align:center;
+}
+
+.card h3{
+    color:#ff7200;
+    margin-bottom:10px;
+}
+
+.number{
+    font-size:30px;
+    font-weight:bold;
+}
+
+/* TABLE */
+
+.table-box{
+    overflow-x:auto;
+    background:#111;
+    border-radius:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:700px;
+}
+
+th{
+    background:#ff6a00;
+    color:white;
+    padding:14px;
+}
+
+td{
+    padding:13px;
+    text-align:center;
+    border-bottom:1px solid #292929;
+}
+
+tr:hover{
+    background:#1c1c1c;
+}
+
+/* TEAMS */
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.team{
+    background:#121212;
+    padding:25px 15px;
+    text-align:center;
+    border-radius:15px;
+    border:1px solid #292929;
+    transition:.3s;
+}
+
+.team:hover{
+    transform:translateY(-5px);
+    border-color:#ff6a00;
+}
+
+.team-logo{
+    width:70px;
+    height:70px;
+    margin:auto;
+    border-radius:50%;
+    background:#222;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    font-weight:bold;
+    color:#ff7200;
+}
+
+.team h3{
+    margin-top:12px;
+}
+
+/* CAPS */
+
+.cap-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.cap{
+    padding:25px;
+    border-radius:18px;
+    background:#121212;
+    text-align:center;
+}
+
+.orange{
+    border:2px solid #ff7200;
+}
+
+.purple{
+    border:2px solid #9b59ff;
+}
+
+.cap h3{
+    font-size:25px;
+    margin-bottom:15px;
+}
+
+.orange h3{
+    color:#ff7200;
+}
+
+.purple h3{
+    color:#b06cff;
+}
+
+.cap-player{
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* SQUADS */
+
+.squad{
+    background:#121212;
+    border-radius:15px;
+    margin-bottom:15px;
+    overflow:hidden;
+}
+
+.squad-header{
+    background:#1c1c1c;
+    padding:18px;
+    color:#ff7200;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.players{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:10px;
+    padding:15px;
+}
+
+.player{
+    background:#191919;
+    padding:14px;
+    border-radius:10px;
+}
+
+.player span{
+    color:#aaa;
+    font-size:13px;
+}
+
+footer{
+    margin-top:30px;
+    padding:30px;
+    text-align:center;
+    background:#111;
+    color:#888;
+}
+
+@media(max-width:600px){
+    header h1{
+        font-size:25px;
+    }
+
+    .hero h2{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏏 IPL-HANDCRICKET</h1>
+    <p>Official Tournament Management Portal</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#points">Points Table</a>
+    <a href="#teams">Teams</a>
+    <a href="#caps">Orange Cap</a>
+    <a href="#caps">Purple Cap</a>
+    <a href="#squads">Squads</a>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+
+<section id="home" class="hero">
+    <h2>IPL-HANDCRICKET</h2>
+    <p>10 Teams • Hand Cricket • One Champion</p>
+</section>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Teams</h3>
+        <div class="number">10</div>
+    </div>
+
+    <div class="card">
+        <h3>Matches</h3>
+        <div class="number">0</div>
+    </div>
+
+    <div class="card">
+        <h3>Orange Cap</h3>
+        <div class="number">0</div>
+    </div>
+
+    <div class="card">
+        <h3>Purple Cap</h3>
+        <div class="number">0</div>
+    </div>
+
+</div>
+
+
+<!-- POINTS TABLE -->
+
+<section id="points">
+<h2 class="title">📊 Points Table</h2>
+
+<div class="table-box">
+<table>
+
+<tr>
+<th>#</th>
+<th>Team</th>
+<th>MP</th>
+<th>W</th>
+<th>L</th>
+<th>T</th>
+<th>Pts</th>
+<th>NRR</th>
+</tr>
+
+<tr><td>1</td><td>RCB</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
+<tr><td>2</td><td>CSK</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
+<tr><td>3</td><td>MI</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
+<tr><td>4</td><td>KKR</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
+<tr><td>5</td><td>SRH</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
+<tr><td>6</td><td>GT</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
+<tr><td>7</td><td>RR</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
+<tr><td>8</td><td>DC</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
+<tr><td>9</td><td>PBKS</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
+<tr><td>10</td><td>LSG</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
+
+</table>
+</div>
+</section>
+
+
+<!-- TEAMS -->
+
+<section id="teams">
+<h2 class="title">🏏 All 10 Teams</h2>
+
+<div class="team-grid">
+
+<div class="team"><div class="team-logo">CSK</div><h3>Chennai Super Kings</h3></div>
+<div class="team"><div class="team-logo">DC</div><h3>Delhi Capitals</h3></div>
+<div class="team"><div class="team-logo">GT</div><h3>Gujarat Titans</h3></div>
+<div class="team"><div class="team-logo">KKR</div><h3>Kolkata Knight Riders</h3></div>
+<div class="team"><div class="team-logo">LSG</div><h3>Lucknow Super Giants</h3></div>
+<div class="team"><div class="team-logo">MI</div><h3>Mumbai Indians</h3></div>
+<div class="team"><div class="team-logo">PBKS</div><h3>Punjab Kings</h3></div>
+<div class="team"><div class="team-logo">RR</div><h3>Rajasthan Royals</h3></div>
+<div class="team"><div class="team-logo">RCB</div><h3>Royal Challengers Bengaluru</h3></div>
+<div class="team"><div class="team-logo">SRH</div><h3>Sunrisers Hyderabad</h3></div>
+
+</div>
+</section>
+
+
+<!-- CAPS -->
+
+<section id="caps">
+<h2 class="title">🏆 Tournament Leaders</h2>
+
+<div class="cap-grid">
+
+<div class="cap orange">
+    <h3>🟠 ORANGE CAP</h3>
+    <div class="cap-player">TBD</div>
+    <p>Runs: 0</p>
+    <p>Matches: 0</p>
+</div>
+
+<div class="cap purple">
+    <h3>🟣 PURPLE CAP</h3>
+    <div class="cap-player">TBD</div>
+    <p>Wickets: 0</p>
+    <p>Matches: 0</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- SQUADS -->
+
+<section id="squads">
+<h2 class="title">👥 Team Squads</h2>
+
+<div class="squad">
+<div class="squad-header">🟡 CSK — Chennai Super Kings</div>
+<div class="players">
+<div class="player">Player 1<br><span>Captain</span></div>
+<div class="player">Player 2<br><span>Vice Captain</span></div>
+<div class="player">Player 3</div>
+<div class="player">Player 4</div>
+<div class="player">Player 5</div>
+</div>
+</div>
+
+<div class="squad">
+<div class="squad-header">🔵 MI — Mumbai Indians</div>
+<div class="players">
+<div class="player">Player 1<br><span>Captain</span></div>
+<div class="player">Player 2<br><span>Vice Captain</span></div>
+<div class="player">Player 3</div>
+<div class="player">Player 4</div>
+<div class="player">Player 5</div>
+</div>
+</div>
+
+<div class="squad">
+<div class="squad-header">🔴 RCB — Royal Challengers Bengaluru</div>
+<div class="players">
+<div class="player">Player 1<br><span>Captain</span></div>
+<div class="player">Player 2<br><span>Vice Captain</span></div>
+<div class="player">Player 3</div>
+<div class="player">Player 4</div>
+<div class="player">Player 5</div>
+</div>
+</div>
+
+<div class="squad">
+<div class="squad-header">🟠 SRH — Sunrisers Hyderabad</div>
+<div class="players">
+<div class="player">Player 1<br><span>Captain</span></div>
+<div class="player">Player 2<br><span>Vice Captain</span></div>
+<div class="player">Player 3</div>
+<div class="player">Player 4</div>
+<div class="player">Player 5</div>
+</div>
+</div>
+
+<div class="squad">
+<div class="squad-header">🟣 KKR — Kolkata Knight Riders</div>
+<div class="players">
+<div class="player">Player 1<br><span>Captain</span></div>
+<div class="player">Player 2<br><span>Vice Captain</span></div>
+<div class="player">Player 3</div>
+<div class="player">Player 4</div>
+<div class="player">Player 5</div>
+</div>
+</div>
+
+<div class="squad">
+<div class="squad-header">🔵 DC — Delhi Capitals</div>
+<div class="players">
+<div class="player">Player 1<br><span>Captain</span></div>
+<div class="player">Player 2<br><span>Vice Captain</span></div>
+<div class="player">Player 3</div>
+<div class="player">Player 4</div>
+<div class="player">Player 5</div>
+</div>
+</div>
+
+<div class="squad">
+<div class="squad-header">🔵 GT — Gujarat Titans</div>
+<div class="players">
+<div class="player">Player 1<br><span>Captain</span></div>
+<div class="player">Player 2<br><span>Vice Captain</span></div>
+<div class="player">Player 3</div>
+<div class="player">Player 4</div>
+<div class="player">Player 5</div>
+</div>
+</div>
+
+<div class="squad">
+<div class="squad-header">🔴 PBKS — Punjab Kings</div>
+<div class="players">
+<div class="player">Player 1<br><span>Captain</span></div>
+<div class="player">Player 2<br><span>Vice Captain</span></div>
+<div class="player">Player 3</div>
+<div class="player">Player 4</div>
+<div class="player">Player 5</div>
+</div>
+</div>
+
+<div class="squad">
+<div class="squad-header">🔵 RR — Rajasthan Royals</div>
+<div class="players">
+<div class="player">Player 1<br><span>Captain</span></div>
+<div class="player">Player 2<br><span>Vice Captain</span></div>
+<div class="player">Player 3</div>
+<div class="player">Player 4</div>
+<div class="player">Player 5</div>
+</div>
+</div>
+
+<div class="squad">
+<div class="squad-header">🔵 LSG — Lucknow Super Giants</div>
+<div class="players">
+<div class="player">Player 1<br><span>Captain</span></div>
+<div class="player">Player 2<br><span>Vice Captain</span></div>
+<div class="player">Player 3</div>
+<div class="player">Player 4</div>
+<div class="player">Player 5</div>
+</div>
+</div>
+
+</section>
+
+</div>
+
+<footer>
+    © 2026 IPL-HANDCRICKET • Tournament Management System
+</footer>
+
+</body>
+</html>
